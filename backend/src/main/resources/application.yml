@@ -6,8 +6,8 @@ spring:
     name: python-ai-assistant
   datasource:
     url: jdbc:mysql://localhost:3306/${MYSQL_DATABASE:python_ai_assistant}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
-    username: ${MYSQL_USERNAME:root}
-    password: ${MYSQL_PASSWORD:LLF123456}
+    username: ${MYSQL_USERNAME:python_ai_app}
+    password: ${MYSQL_PASSWORD:change-me}
   jpa:
     hibernate:
       ddl-auto: update

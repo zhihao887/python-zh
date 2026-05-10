@@ -30,6 +30,30 @@ export const profileApi = {
   }
 }
 
+export const learningApi = {
+  home() {
+    return apiRequest('/api/learning/home')
+  },
+  modules() {
+    return apiRequest('/api/learning/modules')
+  },
+  quest(questId) {
+    return apiRequest(`/api/learning/quests/${encodeURIComponent(questId)}`)
+  },
+  submit(questId, payload) {
+    return apiRequest(`/api/learning/quests/${encodeURIComponent(questId)}/submissions`, {
+      method: 'POST',
+      body: payload
+    })
+  },
+  hint(questId, payload) {
+    return apiRequest(`/api/learning/quests/${encodeURIComponent(questId)}/hint`, {
+      method: 'POST',
+      body: payload
+    })
+  }
+}
+
 export const adminApi = {
   users() {
     return apiRequest('/api/admin/users')
@@ -39,5 +63,11 @@ export const adminApi = {
       method: 'PATCH',
       body: { status }
     })
+  },
+  learningOverview() {
+    return apiRequest('/api/admin/learning/overview')
+  },
+  studentLearning(userId) {
+    return apiRequest(`/api/admin/learning/students/${encodeURIComponent(userId)}`)
   }
 }

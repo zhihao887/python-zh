@@ -7,9 +7,9 @@
       </RouterLink>
 
       <nav class="public-nav-actions" aria-label="主导航">
-        <RouterLink class="ghost-button" to="/practice">练习空间</RouterLink>
+        <RouterLink class="ghost-button" to="/learn">闯关学习</RouterLink>
         <RouterLink class="ghost-button" to="/resources">资源展示</RouterLink>
-        <RouterLink v-if="auth.isAuthenticated" class="primary-button" to="/chat">
+        <RouterLink v-if="auth.isAuthenticated" class="primary-button" to="/learn">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
@@ -29,16 +29,16 @@
         <p class="eyebrow">面向 Python 初学者</p>
         <h1>从看懂报错开始，建立自己的编程学习节奏。</h1>
         <p class="home-subtitle">
-          结合智能问答、代码纠错、学习画像和练习空间，让初学者能更快定位问题、理解原因并持续练习。
+          结合闯关任务、浏览器内 Python 运行、AI 提示教练和学习徽章，让孩子在一次次小挑战里建立编程信心。
         </p>
         <div class="home-actions">
-          <RouterLink class="primary-button" to="/chat">
+          <RouterLink class="primary-button" to="/learn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
             </svg>
             开始学习
           </RouterLink>
-          <RouterLink class="ghost-button" to="/practice">进入练习空间</RouterLink>
+          <RouterLink class="ghost-button" to="/learn">进入闯关舱</RouterLink>
           <RouterLink class="ghost-button" to="/resources">查看资源</RouterLink>
         </div>
       </div>

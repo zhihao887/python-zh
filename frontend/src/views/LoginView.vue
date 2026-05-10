@@ -84,6 +84,6 @@ function resolveRedirect() {
   if (typeof redirect === 'string' && redirect.startsWith('/')) {
     return redirect
   }
-  return auth.isAdmin ? '/admin/users' : '/chat'
+    return auth.isAdmin ? '/admin/learning' : '/learn'
 }
 </script>

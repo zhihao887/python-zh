@@ -6,7 +6,8 @@
         <h1>用户列表</h1>
       </div>
       <div class="topbar-actions">
-        <RouterLink class="ghost-button" to="/chat">返回学习页</RouterLink>
+        <RouterLink class="ghost-button" to="/admin/learning">学习看板</RouterLink>
+        <RouterLink class="ghost-button" to="/learn">学生端</RouterLink>
         <button class="ghost-button" type="button" @click="logout">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M16 17l5-5-5-5M21 12H9M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8" />

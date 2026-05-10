@@ -7,8 +7,8 @@
       </div>
       <div class="topbar-actions">
         <RouterLink class="ghost-button" to="/">首页</RouterLink>
-        <RouterLink class="ghost-button" to="/practice">练习空间</RouterLink>
-        <RouterLink class="ghost-button" to="/chat">进入学习空间</RouterLink>
+        <RouterLink class="ghost-button" to="/learn">闯关学习</RouterLink>
+        <RouterLink class="ghost-button" to="/chat">自由问答</RouterLink>
         <button class="ghost-button" type="button" @click="logout">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M16 17l5-5-5-5M21 12H9M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8" />
