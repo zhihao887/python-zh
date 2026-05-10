@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: python-ai-assistant
+  datasource:
+    url: jdbc:mysql://localhost:3306/${MYSQL_DATABASE:python_ai_assistant}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:LLF123456}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:change-this-development-secret-to-a-long-random-value}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+  default-admin:
+    username: ${DEFAULT_ADMIN_USERNAME:admin}
+    email: ${DEFAULT_ADMIN_EMAIL:admin@example.com}
+    password: ${DEFAULT_ADMIN_PASSWORD:admin123456}
+
+agent:
+  base-url: ${AGENT_BASE_URL:http://localhost:8000}
+  endpoints:
+    chat: ${AGENT_CHAT_PATH:/chat}
+    sessions: ${AGENT_SESSIONS_PATH:/users/{userId}/sessions}
+    session-detail: ${AGENT_SESSION_DETAIL_PATH:/users/{userId}/sessions/{sessionId}}
+    profile: ${AGENT_PROFILE_PATH:/users/{userId}/profile}
