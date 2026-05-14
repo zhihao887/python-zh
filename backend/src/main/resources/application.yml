@@ -6,15 +6,25 @@ spring:
     name: python-ai-assistant
   datasource:
     url: jdbc:mysql://localhost:3306/${MYSQL_DATABASE:python_ai_assistant}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
-    username: ${MYSQL_USERNAME:python_ai_app}
-    password: ${MYSQL_PASSWORD:change-me}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
+
+    driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: update
     open-in-view: false
+
+    database-platform: org.hibernate.dialect.MySQLDialect
     properties:
       hibernate:
         format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+logging:
+  level:
+    root: DEBUG
+    com.vibecoding: DEBUG
 
 app:
   cors:

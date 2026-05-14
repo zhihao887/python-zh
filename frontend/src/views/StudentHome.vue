@@ -1,5 +1,24 @@
 <template>
   <div class="app-shell">
+    <header class="public-nav">
+      <div class="brand-link">
+        <span class="brand-mark">Py</span>
+        <span>自由问答</span>
+      </div>
+      <div class="topbar-actions">
+        <RouterLink class="ghost-button" to="/">首页</RouterLink>
+        <RouterLink class="ghost-button" to="/resources">资源展示</RouterLink>
+        <RouterLink class="ghost-button" to="/practice">练习空间</RouterLink>
+        <RouterLink class="ghost-button" to="/learn">闯关学习</RouterLink>
+        <button class="ghost-button" type="button" @click="logout">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 17l5-5-5-5M21 12H9M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8" />
+          </svg>
+          退出
+        </button>
+      </div>
+    </header>
+
     <ConversationList
       :sessions="sessions"
       :current-session-id="currentSessionId"
@@ -9,26 +28,7 @@
     />
 
     <main class="workspace">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">学习助手</p>
-          <h2>{{ currentTitle }}</h2>
-        </div>
-        <div class="topbar-actions">
-          <RouterLink class="ghost-button" to="/">首页</RouterLink>
-          <RouterLink class="ghost-button" to="/learn">闯关学习</RouterLink>
-          <RouterLink class="ghost-button" to="/resources">资源展示</RouterLink>
-          <RouterLink v-if="auth.isAdmin" class="ghost-button" to="/admin/learning">学习看板</RouterLink>
-          <button class="ghost-button" type="button" @click="logout">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M16 17l5-5-5-5M21 12H9M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8" />
-            </svg>
-            退出
-          </button>
-        </div>
-      </header>
-
-      <section class="chat-surface">
+      <section class="message-list-panel">
         <div class="message-list" ref="messageListEl">
           <div v-if="messages.length === 0" class="welcome-state">
             <p class="eyebrow">开始学习</p>
@@ -88,18 +88,18 @@
             </div>
           </article>
         </div>
+      </section>
 
-        <form class="composer" :style="composerStyle" @submit.prevent="sendMessage">
-          <button
-            class="composer-resizer"
-            type="button"
-            aria-label="Resize composer panel"
-            title="拖动以调整输入工作区高度"
-            @mousedown="startComposerResize"
-          >
-            <span></span>
-          </button>
+      <div
+        class="workspace-resizer"
+        @mousedown="startWorkspaceResize"
+        title="拖动调整上下高度"
+      >
+        <span></span>
+      </div>
 
+      <section class="composer-panel">
+        <form class="composer composer-fixed" @submit.prevent="sendMessage">
           <div class="composer-body" :class="{ 'code-review': form.mode === 'CODE_REVIEW' }">
             <div class="mode-tabs" role="tablist" aria-label="提问模式">
               <button :class="{ active: form.mode === 'CHAT' }" type="button" @click="form.mode = 'CHAT'">普通提问</button>
@@ -109,7 +109,7 @@
             <textarea
               v-model.trim="form.naturalLanguage"
               class="question-input"
-              rows="3"
+              rows="5"
               placeholder="输入你的 Python 问题..."
               required
             ></textarea>
@@ -156,6 +156,8 @@ import { useAuthStore } from '../stores/auth'
 const COMPOSER_HEIGHT_STORAGE_KEY = 'python-beginner-ai-assistant:composer-height'
 const DEFAULT_COMPOSER_HEIGHT = 268
 const MIN_COMPOSER_HEIGHT = 220
+const WORKSPACE_STORAGE_KEY = 'python-beginner-ai-assistant:workspace-split'
+const DEFAULT_SPLIT_RATIO = 0.5
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -169,6 +171,7 @@ const sending = ref(false)
 const error = ref('')
 const messageListEl = ref(null)
 const composerHeight = ref(DEFAULT_COMPOSER_HEIGHT)
+const splitRatio = ref(DEFAULT_SPLIT_RATIO)
 const form = reactive({
   mode: 'CHAT',
   naturalLanguage: '',
@@ -182,6 +185,12 @@ const resizeState = {
   startHeight: DEFAULT_COMPOSER_HEIGHT
 }
 
+const workspaceResizeState = {
+  active: false,
+  startY: 0,
+  startRatio: DEFAULT_SPLIT_RATIO
+}
+
 const currentTitle = computed(() => {
   const session = sessions.value.find((item) => item.sessionId === currentSessionId.value)
   return session?.title || '新的学习会话'
@@ -191,14 +200,21 @@ const composerStyle = computed(() => ({
   '--composer-height': `${composerHeight.value}px`
 }))
 
+const workspaceStyle = computed(() => ({
+  '--split-ratio': splitRatio.value
+}))
+
 onMounted(async () => {
   composerHeight.value = getInitialComposerHeight()
+  splitRatio.value = getInitialSplitRatio()
   window.addEventListener('resize', syncComposerHeight)
   await Promise.all([refreshSessions(), refreshProfile()])
+  nextTick(() => applySplitRatio())
 })
 
 onBeforeUnmount(() => {
   stopComposerResize()
+  stopWorkspaceResize()
   window.removeEventListener('resize', syncComposerHeight)
 })
 
@@ -437,6 +453,70 @@ function clampComposerHeight(value) {
 function getComposerMaxHeight() {
   const viewportLimit = Math.floor(window.innerHeight * 0.54)
   return Math.max(360, viewportLimit)
+}
+
+function startWorkspaceResize(event) {
+  if (event.button !== 0) return
+
+  workspaceResizeState.active = true
+  workspaceResizeState.startY = event.clientY
+  workspaceResizeState.startRatio = splitRatio.value
+
+  applySplitRatio()
+  window.addEventListener('mousemove', handleWorkspaceResize)
+  window.addEventListener('mouseup', stopWorkspaceResize)
+  document.body.style.userSelect = 'none'
+}
+
+function handleWorkspaceResize(event) {
+  if (!workspaceResizeState.active) return
+
+  const workspaceEl = document.querySelector('.workspace')
+  if (!workspaceEl) return
+
+  const rect = workspaceEl.getBoundingClientRect()
+  const splitY = rect.top + rect.height * splitRatio.value
+  const delta = event.clientY - splitY
+  const deltaRatio = delta / rect.height
+  splitRatio.value = clampSplitRatio(splitRatio.value + deltaRatio)
+  applySplitRatio()
+}
+
+function applySplitRatio() {
+  const workspaceEl = document.querySelector('.workspace')
+  if (!workspaceEl) return
+  const totalHeight = workspaceEl.offsetHeight
+  const messageHeight = Math.round(totalHeight * splitRatio.value)
+  const composerHeight = totalHeight - messageHeight
+  const messagePanel = workspaceEl.querySelector('.message-list-panel')
+  const composerPanel = workspaceEl.querySelector('.composer-panel')
+  if (messagePanel) messagePanel.style.height = messageHeight + 'px'
+  if (composerPanel) composerPanel.style.height = composerHeight + 'px'
+}
+
+function stopWorkspaceResize() {
+  if (!workspaceResizeState.active) return
+
+  workspaceResizeState.active = false
+  persistSplitRatio(splitRatio.value)
+  window.removeEventListener('mousemove', handleWorkspaceResize)
+  window.removeEventListener('mouseup', stopWorkspaceResize)
+  document.body.style.userSelect = ''
+}
+
+function getInitialSplitRatio() {
+  const stored = window.localStorage.getItem(WORKSPACE_STORAGE_KEY)
+  if (!stored) return DEFAULT_SPLIT_RATIO
+  const parsed = Number(stored)
+  return Number.isFinite(parsed) ? clampSplitRatio(parsed) : DEFAULT_SPLIT_RATIO
+}
+
+function persistSplitRatio(ratio) {
+  window.localStorage.setItem(WORKSPACE_STORAGE_KEY, String(ratio))
+}
+
+function clampSplitRatio(ratio) {
+  return Math.min(0.85, Math.max(0.15, ratio))
 }
 
 function logout() {

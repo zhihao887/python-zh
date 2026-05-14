@@ -1,12 +1,12 @@
 <template>
   <main class="auth-page">
     <section class="auth-hero">
-      <p class="eyebrow">Python 初学者智能辅助系统</p>
+      <p class="eyebrow">🌟 Python 初学者智能辅助系统</p>
       <h1>把报错、代码和问题变成清晰的学习路径</h1>
       <div class="hero-points">
-        <span>代码纠错</span>
-        <span>学习画像</span>
-        <span>历史会话</span>
+        <span>🎯 代码纠错</span>
+        <span>📊 学习画像</span>
+        <span>💬 历史会话</span>
       </div>
     </section>
 
@@ -18,27 +18,27 @@
 
       <form class="auth-form" @submit.prevent="submit">
         <label>
-          <span>用户名</span>
+          <span>✨ 用户名</span>
           <input v-model.trim="form.username" autocomplete="username" required />
         </label>
 
         <label v-if="mode === 'register'">
-          <span>邮箱</span>
+          <span>📧 邮箱</span>
           <input v-model.trim="form.email" type="email" autocomplete="email" required />
         </label>
 
         <label>
-          <span>密码</span>
+          <span>🔐 密码</span>
           <input v-model="form.password" type="password" autocomplete="current-password" required minlength="6" />
         </label>
 
         <p v-if="error" class="form-error">{{ error }}</p>
 
-        <button class="primary-button" type="submit" :disabled="submitting">
+        <button class="primary-button auth-submit-btn" type="submit" :disabled="submitting">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
-          {{ submitting ? '处理中...' : mode === 'login' ? '进入学习空间' : '创建学生账号' }}
+          {{ submitting ? '处理中...' : mode === 'login' ? '🚀 进入学习空间' : '🌈 创建学生账号' }}
         </button>
       </form>
     </section>

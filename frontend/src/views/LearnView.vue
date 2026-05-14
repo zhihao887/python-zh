@@ -7,12 +7,12 @@
       </RouterLink>
 
       <section class="pilot-card">
-        <p class="eyebrow">今日任务</p>
+        <p class="eyebrow">🚀 今日任务</p>
         <h1>{{ home?.username || 'Python Explorer' }}</h1>
         <div class="progress-meter">
           <span :style="{ width: `${progressPercent}%` }"></span>
         </div>
-        <p>{{ completedQuests }} / {{ totalQuests }} 关完成 · {{ totalStars }} 星</p>
+        <p class="pilot-stats">✨ {{ completedQuests }} / {{ totalQuests }} 关完成 · ⭐ {{ totalStars }} 星</p>
       </section>
 
       <section class="module-list" aria-label="关卡地图">
@@ -46,6 +46,7 @@
               :disabled="quest.status === 'LOCKED'"
               @click="selectQuest(quest.id)"
             >
+              <span class="quest-status-emoji">{{ questStatusEmoji(quest.status) }}</span>
               <span>{{ quest.title }}</span>
               <small>{{ quest.concept }}</small>
             </button>
@@ -55,24 +56,25 @@
       </section>
     </aside>
 
+    <header class="public-nav">
+      <div class="brand-link">
+        <span class="brand-mark">Py</span>
+        <span>闯关学习</span>
+      </div>
+
+      <nav class="public-nav-actions" aria-label="主导航">
+        <RouterLink class="ghost-button" to="/">首页</RouterLink>
+        <RouterLink class="ghost-button" to="/practice">练习空间</RouterLink>
+        <RouterLink class="ghost-button" to="/resources">资源展示</RouterLink>
+        <RouterLink class="ghost-button" to="/chat">自由问答</RouterLink>
+        <button class="ghost-button" type="button" @click="logout">
+          <LogOut aria-hidden="true" />
+          退出
+        </button>
+      </nav>
+    </header>
+
     <section class="quest-workspace">
-      <header class="learn-topbar">
-        <div>
-          <p class="eyebrow">学生自学闯关</p>
-          <h2>{{ currentQuest?.title || '加载关卡中' }}</h2>
-        </div>
-        <nav class="topbar-actions" aria-label="学习导航">
-          <RouterLink class="ghost-button" to="/chat">
-            <MessageCircle aria-hidden="true" />
-            自由问答
-          </RouterLink>
-          <RouterLink class="ghost-button" to="/resources">资料库</RouterLink>
-          <button class="ghost-button" type="button" @click="logout">
-            <LogOut aria-hidden="true" />
-            退出
-          </button>
-        </nav>
-      </header>
 
       <p v-if="error" class="form-error">{{ error }}</p>
 
@@ -213,7 +215,6 @@ import {
   CheckCircle2,
   Lightbulb,
   LogOut,
-  MessageCircle,
   Play,
   Rocket,
   Sparkles,
@@ -409,12 +410,22 @@ function resetCode() {
 
 function statusLabel(status) {
   const labels = {
-    LOCKED: '未解锁',
-    AVAILABLE: '可挑战',
-    IN_PROGRESS: '挑战中',
-    COMPLETED: '已完成'
+    LOCKED: '未解锁 🔒',
+    AVAILABLE: '可挑战 ✨',
+    IN_PROGRESS: '挑战中 🎯',
+    COMPLETED: '已完成 ✅'
   }
   return labels[status] || status
+}
+
+function questStatusEmoji(status) {
+  const emojis = {
+    LOCKED: '🔒',
+    AVAILABLE: '🎮',
+    IN_PROGRESS: '🎯',
+    COMPLETED: '🏆'
+  }
+  return emojis[status] || '❓'
 }
 
 function logout() {

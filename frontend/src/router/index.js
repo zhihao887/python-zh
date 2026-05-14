@@ -6,6 +6,7 @@ import StudentHome from '../views/StudentHome.vue'
 import AdminUsers from '../views/AdminUsers.vue'
 import AdminLearningView from '../views/AdminLearningView.vue'
 import LearnView from '../views/LearnView.vue'
+import PracticeView from '../views/PracticeView.vue'
 import ResourcesView from '../views/ResourcesView.vue'
 
 const router = createRouter({
@@ -13,7 +14,7 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'main-home', component: MainHome },
     { path: '/learn', name: 'learn', component: LearnView, meta: { requiresAuth: true } },
-    { path: '/practice', redirect: '/learn' },
+    { path: '/practice', name: 'practice', component: PracticeView, meta: { requiresAuth: true } },
     { path: '/chat', name: 'student-home', component: StudentHome, meta: { requiresAuth: true } },
     { path: '/resources', name: 'resources', component: ResourcesView, meta: { requiresAuth: true } },
     { path: '/login', name: 'login', component: LoginView },

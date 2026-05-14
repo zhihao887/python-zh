@@ -1,21 +1,27 @@
 <template>
   <main class="practice-page">
-    <header class="practice-topbar">
-      <div>
-        <p class="eyebrow">练习空间</p>
-        <h1>在线运行 Python 代码</h1>
-        <p class="practice-subtitle">先写代码并观察输出，再回学习空间继续提问或纠错。</p>
+    <header class="public-nav">
+      <div class="brand-link">
+        <span class="brand-mark">Py</span>
+        <span>练习空间</span>
       </div>
       <div class="practice-actions">
-        <RouterLink class="ghost-button" to="/">返回首页</RouterLink>
-        <RouterLink class="ghost-button" to="/chat">返回学习空间</RouterLink>
-        <RouterLink class="ghost-button" to="/resources">查看资源</RouterLink>
+        <RouterLink class="ghost-button" to="/">首页</RouterLink>
+        <RouterLink class="ghost-button" to="/resources">资源展示</RouterLink>
+        <RouterLink class="ghost-button" to="/learn">闯关学习</RouterLink>
+        <RouterLink class="ghost-button" to="/chat">自由问答</RouterLink>
         <a class="primary-button" :href="practiceUrl" target="_blank" rel="noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M14 5h5v5M10 14 19 5M19 14v5h-5M5 10l9-9" />
           </svg>
           新窗口打开
         </a>
+        <button class="ghost-button" type="button" @click="logout">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+          </svg>
+          退出
+        </button>
       </div>
     </header>
 
@@ -49,5 +55,16 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
+
+const router = useRouter()
+const auth = useAuthStore()
+
 const practiceUrl = 'https://www.jyshare.com/compile/9/'
+
+function logout() {
+  auth.logout()
+  router.replace('/login')
+}
 </script>
