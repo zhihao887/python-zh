@@ -1,12 +1,30 @@
 <template>
   <main class="auth-page">
     <section class="auth-hero">
-      <p class="eyebrow">🌟 Python 初学者智能辅助系统</p>
-      <h1>把报错、代码和问题变成清晰的学习路径</h1>
-      <div class="hero-points">
-        <span>🎯 代码纠错</span>
-        <span>📊 学习画像</span>
-        <span>💬 历史会话</span>
+      <p class="eyebrow">🌟 面向 Python 初学者</p>
+      <h1>从看懂报错开始，建立自己的编程学习节奏。</h1>
+      <p class="auth-hero-subtitle">
+        🎯 结合智能问答、代码纠错、学习画像和练习空间，让初学者能更快定位问题、理解原因并持续练习。
+      </p>
+
+      <div class="auth-stats">
+        <div class="auth-stat-item">
+          <span class="stat-icon">🎓</span>
+          <span class="stat-number">50+</span>
+          <span class="stat-label">学习关卡</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="auth-stat-item">
+          <span class="stat-icon">🏆</span>
+          <span class="stat-number">20+</span>
+          <span class="stat-label">徽章成就</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="auth-stat-item">
+          <span class="stat-icon">💬</span>
+          <span class="stat-number">AI</span>
+          <span class="stat-label">智能辅导</span>
+        </div>
       </div>
     </section>
 

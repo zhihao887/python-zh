@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tasklist)",
+      "Bash(findstr java *)",
+      "Bash(netstat -ano)",
+      "Bash(findstr 8080)",
+      "Bash(curl *)",
+      "Bash(dir \"d:\\\\人工智能\\\\人工智能专题设计（智慧教育工程实践）\\\\project\\\\frontend\\\\src\")"
+    ]
+  }
+}
