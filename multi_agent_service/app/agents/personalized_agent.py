@@ -73,11 +73,14 @@ class PersonalizedAgent:
                 model_cls=PersonalizedOutput,
             )
         except Exception:
-            answer_text = await invoke_chat_text(
-                llm=self.llm,
-                system_prompt=PERSONALIZED_SYSTEM_PROMPT,
-                user_prompt=user_prompt,
-            )
+            try:
+                answer_text = await invoke_chat_text(
+                    llm=self.llm,
+                    system_prompt=PERSONALIZED_SYSTEM_PROMPT,
+                    user_prompt=user_prompt,
+                )
+            except Exception:
+                answer_text = "当前 AI 模型鉴权失败，我先根据本地历史记录生成简要建议。"
             result = PersonalizedOutput(
                 answer=answer_text,
                 summary=answer_text,

@@ -1,0 +1,98 @@
+{
+  "output": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\output\\AI课堂支持工具-教师端功能汇报.pptx",
+  "outputBytes": 676314,
+  "slideCount": 8,
+  "slideSize": {
+    "width": 1280,
+    "height": 720
+  },
+  "previewDir": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview",
+  "previewPaths": [
+    "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\slide-01.png",
+    "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\slide-02.png",
+    "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\slide-03.png",
+    "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\slide-04.png",
+    "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\slide-05.png",
+    "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\slide-06.png",
+    "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\slide-07.png",
+    "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\slide-08.png"
+  ],
+  "layoutDir": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final",
+  "layoutResults": [
+    {
+      "layoutPath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final\\slide-01.layout.json"
+    },
+    {
+      "layoutPath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final\\slide-02.layout.json"
+    },
+    {
+      "layoutPath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final\\slide-03.layout.json"
+    },
+    {
+      "layoutPath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final\\slide-04.layout.json"
+    },
+    {
+      "layoutPath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final\\slide-05.layout.json"
+    },
+    {
+      "layoutPath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final\\slide-06.layout.json"
+    },
+    {
+      "layoutPath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final\\slide-07.layout.json"
+    },
+    {
+      "layoutPath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\layout\\final\\slide-08.layout.json"
+    }
+  ],
+  "contactSheet": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\preview\\contact-sheet.png",
+  "slides": [
+    {
+      "index": 1,
+      "requestedSlideNumber": 1,
+      "modulePath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\slides\\slide-01.mjs",
+      "exportName": "slide01"
+    },
+    {
+      "index": 2,
+      "requestedSlideNumber": 2,
+      "modulePath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\slides\\slide-02.mjs",
+      "exportName": "slide02"
+    },
+    {
+      "index": 3,
+      "requestedSlideNumber": 3,
+      "modulePath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\slides\\slide-03.mjs",
+      "exportName": "slide03"
+    },
+    {
+      "index": 4,
+      "requestedSlideNumber": 4,
+      "modulePath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\slides\\slide-04.mjs",
+      "exportName": "slide04"
+    },
+    {
+      "index": 5,
+      "requestedSlideNumber": 5,
+      "modulePath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\slides\\slide-05.mjs",
+      "exportName": "slide05"
+    },
+    {
+      "index": 6,
+      "requestedSlideNumber": 6,
+      "modulePath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\slides\\slide-06.mjs",
+      "exportName": "slide06"
+    },
+    {
+      "index": 7,
+      "requestedSlideNumber": 7,
+      "modulePath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\slides\\slide-07.mjs",
+      "exportName": "slide07"
+    },
+    {
+      "index": 8,
+      "requestedSlideNumber": 8,
+      "modulePath": "E:\\vibecoding\\python-zh\\python-zh\\outputs\\019e6d04-b864-7443-bc96-d132e5131702\\presentations\\ai-classroom-tool\\slides\\slide-08.mjs",
+      "exportName": "slide08"
+    }
+  ]
+}

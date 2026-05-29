@@ -108,3 +108,9 @@ class ErrorResponse(BaseModel):
     status: str = Field(default="error")
     error: str = Field(..., description="错误信息")
     detail: Optional[Dict[str, Any]] = Field(None, description="错误详情")
+
+
+class ExerciseGenerationResponse(BaseModel):
+    """Non-persistent teacher exercise generation response."""
+    status: str = Field(default="success")
+    answer: str = Field(..., description="Raw JSON text returned by the model")

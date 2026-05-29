@@ -30,3 +30,16 @@ class ChatRequest(BaseModel):
             }
         }
     }
+
+
+class ExerciseGenerationRequest(BaseModel):
+    """Request schema for non-persistent teacher exercise generation."""
+    user_id: str = Field(..., description="Current teacher user identifier")
+    prompt: str = Field(..., description="Strict JSON generation prompt")
+
+    @field_validator("prompt")
+    @classmethod
+    def prompt_must_not_be_empty(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("prompt cannot be empty")
+        return v

@@ -1,0 +1,166 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/3ghxd6",
+    "id": "3ghxd6",
+    "slide": 4,
+    "layoutId": "366f5046-a621-48cc-b6cc-904f25281ac4",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "6e3e0a92-5735-4ba5-bbd0-ff20b65dd6f3",
+    "masterLayoutName": "Master",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    }
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "366f5046-a621-48cc-b6cc-904f25281ac4",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "6e3e0a92-5735-4ba5-bbd0-ff20b65dd6f3",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "6e3e0a92-5735-4ba5-bbd0-ff20b65dd6f3",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/nap4r65w",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "alt": "slide 04 png layer 1",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "0dea1fd5-917d-4713-8055-22c64c33db32",
+        "contentType": "image/png",
+        "byteLength": 10457
+      }
+    },
+    {
+      "order": 2,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/cvixczed",
+      "id": "2",
+      "bbox": [
+        0,
+        0,
+        880,
+        150
+      ],
+      "alt": "slide 04 png layer 2",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "452c9aa7-86ad-455c-a38f-033ae36445a5",
+        "contentType": "image/png",
+        "byteLength": 16660
+      }
+    },
+    {
+      "order": 3,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/5gbq1ory",
+      "id": "3",
+      "bbox": [
+        86,
+        166,
+        1110,
+        118
+      ],
+      "alt": "slide 04 png layer 3",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "3491c4ab-32d1-4e36-932d-3d37607b3cdc",
+        "contentType": "image/png",
+        "byteLength": 17367
+      }
+    },
+    {
+      "order": 4,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/udg7adsj",
+      "id": "4",
+      "bbox": [
+        84,
+        312,
+        720,
+        348
+      ],
+      "alt": "slide 04 png layer 4",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "355dfa58-d72b-45bb-8abd-4768349e6b83",
+        "contentType": "image/png",
+        "byteLength": 29053
+      }
+    },
+    {
+      "order": 5,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/nyd0z610",
+      "id": "5",
+      "bbox": [
+        844,
+        312,
+        360,
+        348
+      ],
+      "alt": "slide 04 png layer 5",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "e111afab-5286-45cc-8cbd-288255e0a0f3",
+        "contentType": "image/png",
+        "byteLength": 20880
+      }
+    }
+  ],
+  "composeRuns": []
+}

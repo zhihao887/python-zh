@@ -54,6 +54,26 @@ export const learningApi = {
   }
 }
 
+export const studentApi = {
+  dashboard() {
+    return apiRequest('/api/student/dashboard')
+  },
+  growth() {
+    return apiRequest('/api/student/growth')
+  },
+  mistakes() {
+    return apiRequest('/api/student/mistakes')
+  },
+  retryMistake(submissionId) {
+    return apiRequest(`/api/student/mistakes/${encodeURIComponent(submissionId)}/retry`, {
+      method: 'POST'
+    })
+  },
+  recommendations() {
+    return apiRequest('/api/student/recommendations')
+  }
+}
+
 export const adminApi = {
   users() {
     return apiRequest('/api/admin/users')
@@ -64,10 +84,49 @@ export const adminApi = {
       body: { status }
     })
   },
+  updateUserRole(userId, role) {
+    return apiRequest(`/api/admin/users/${userId}/role`, {
+      method: 'PATCH',
+      body: { role }
+    })
+  },
   learningOverview() {
     return apiRequest('/api/admin/learning/overview')
   },
   studentLearning(userId) {
     return apiRequest(`/api/admin/learning/students/${encodeURIComponent(userId)}`)
+  }
+}
+
+export const teacherApi = {
+  dashboard() {
+    return apiRequest('/api/teacher/dashboard')
+  },
+  exerciseGenerations() {
+    return apiRequest('/api/teacher/exercise-generations')
+  },
+  exerciseGeneration(batchId) {
+    return apiRequest(`/api/teacher/exercise-generations/${encodeURIComponent(batchId)}`)
+  },
+  generateExercises(payload) {
+    return apiRequest('/api/teacher/exercise-generations', {
+      method: 'POST',
+      body: payload
+    })
+  },
+  updateExerciseItem(itemId, payload) {
+    return apiRequest(`/api/teacher/exercise-items/${encodeURIComponent(itemId)}`, {
+      method: 'PATCH',
+      body: payload
+    })
+  },
+  publishExerciseItem(itemId, payload) {
+    return apiRequest(`/api/teacher/exercise-items/${encodeURIComponent(itemId)}/publish`, {
+      method: 'POST',
+      body: payload
+    })
+  },
+  learningModules() {
+    return apiRequest('/api/teacher/learning-modules')
   }
 }

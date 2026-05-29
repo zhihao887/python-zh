@@ -76,11 +76,14 @@ class HintAgent:
                 model_cls=HintOutput,
             )
         except Exception:
-            answer_text = await invoke_chat_text(
-                llm=self.llm,
-                system_prompt=HINT_SYSTEM_PROMPT,
-                user_prompt=user_prompt,
-            )
+            try:
+                answer_text = await invoke_chat_text(
+                    llm=self.llm,
+                    system_prompt=HINT_SYSTEM_PROMPT,
+                    user_prompt=user_prompt,
+                )
+            except Exception:
+                answer_text = "当前 AI 模型鉴权失败，我先给本地提示：先让程序跑出最小输出，再逐行对照题目要求。"
             result = HintOutput(
                 answer=answer_text,
                 hint_level=1,

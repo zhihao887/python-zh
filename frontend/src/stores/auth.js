@@ -17,7 +17,9 @@ export const useAuthStore = defineStore('auth', {
   }),
   getters: {
     isAuthenticated: (state) => Boolean(state.token && state.user),
-    isAdmin: (state) => state.user?.role === 'ADMIN'
+    isAdmin: (state) => state.user?.role === 'ADMIN',
+    isTeacher: (state) => state.user?.role === 'TEACHER',
+    canAccessTeacherDashboard: (state) => state.user?.role === 'TEACHER' || state.user?.role === 'ADMIN'
   },
   actions: {
     setSession({ token, user }) {

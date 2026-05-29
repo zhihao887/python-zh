@@ -118,3 +118,46 @@ CREATE TABLE IF NOT EXISTS student_achievements (
   CONSTRAINT fk_student_achievements_user FOREIGN KEY (user_id) REFERENCES users (id),
   CONSTRAINT fk_student_achievements_achievement FOREIGN KEY (achievement_id) REFERENCES achievements (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS teacher_exercise_batches (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  teacher_id BIGINT NOT NULL,
+  knowledge_point VARCHAR(120) NOT NULL,
+  question_types_json TEXT NOT NULL,
+  difficulty VARCHAR(40) NOT NULL,
+  quantity INT NOT NULL,
+  usage_scenario VARCHAR(120) NOT NULL,
+  source VARCHAR(20) NOT NULL,
+  created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  PRIMARY KEY (id),
+  KEY idx_teacher_exercise_batches_teacher_updated (teacher_id, updated_at),
+  CONSTRAINT fk_teacher_exercise_batches_teacher FOREIGN KEY (teacher_id) REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS teacher_exercise_items (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  batch_id BIGINT NOT NULL,
+  display_order INT NOT NULL,
+  question_type VARCHAR(40) NOT NULL,
+  title VARCHAR(160) NOT NULL,
+  prompt TEXT NOT NULL,
+  options_json TEXT NULL,
+  answer TEXT NOT NULL,
+  analysis TEXT NOT NULL,
+  hint TEXT NOT NULL,
+  common_mistakes_json TEXT NULL,
+  starter_code TEXT NULL,
+  reference_code TEXT NULL,
+  test_cases_json TEXT NULL,
+  expected_output TEXT NULL,
+  published_quest_id BIGINT NULL,
+  published_at TIMESTAMP(6) NULL,
+  created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  PRIMARY KEY (id),
+  KEY idx_teacher_exercise_items_batch_order (batch_id, display_order),
+  KEY idx_teacher_exercise_items_published_quest (published_quest_id),
+  CONSTRAINT fk_teacher_exercise_items_batch FOREIGN KEY (batch_id) REFERENCES teacher_exercise_batches (id),
+  CONSTRAINT fk_teacher_exercise_items_published_quest FOREIGN KEY (published_quest_id) REFERENCES quests (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

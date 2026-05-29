@@ -24,6 +24,7 @@ public class AgentProperties {
         private String sessions;
         private String sessionDetail;
         private String profile;
+        private String exerciseGeneration = "/agent/exercise-generation";
 
         public String getChat() {
             return chat;
@@ -55,6 +56,14 @@ public class AgentProperties {
 
         public void setProfile(String profile) {
             this.profile = profile;
+        }
+
+        public String getExerciseGeneration() {
+            return exerciseGeneration;
+        }
+
+        public void setExerciseGeneration(String exerciseGeneration) {
+            this.exerciseGeneration = exerciseGeneration;
         }
     }
 }

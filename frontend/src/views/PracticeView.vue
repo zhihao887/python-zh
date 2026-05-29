@@ -6,7 +6,9 @@
         <span>练习空间</span>
       </div>
       <div class="practice-actions">
-        <RouterLink class="ghost-button" to="/">首页</RouterLink>
+        <RouterLink class="ghost-button" to="/student/dashboard">学习首页</RouterLink>
+        <RouterLink v-if="auth.canAccessTeacherDashboard" class="ghost-button" to="/teacher/dashboard">教师端</RouterLink>
+        <RouterLink class="ghost-button" to="/student/mistakes">错题本</RouterLink>
         <RouterLink class="ghost-button" to="/resources">资源展示</RouterLink>
         <RouterLink class="ghost-button" to="/learn">闯关学习</RouterLink>
         <RouterLink class="ghost-button" to="/chat">自由问答</RouterLink>

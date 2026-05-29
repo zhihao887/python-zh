@@ -6,7 +6,9 @@
         <span>资源展示</span>
       </div>
       <div class="topbar-actions">
-        <RouterLink class="ghost-button" to="/">首页</RouterLink>
+        <RouterLink class="ghost-button" to="/student/dashboard">学习首页</RouterLink>
+        <RouterLink v-if="auth.canAccessTeacherDashboard" class="ghost-button" to="/teacher/dashboard">教师端</RouterLink>
+        <RouterLink class="ghost-button" to="/student/growth">成长档案</RouterLink>
         <RouterLink class="ghost-button" to="/practice">练习空间</RouterLink>
         <RouterLink class="ghost-button" to="/learn">闯关学习</RouterLink>
         <RouterLink class="ghost-button" to="/chat">自由问答</RouterLink>

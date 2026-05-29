@@ -7,6 +7,7 @@
       </div>
       <div class="topbar-actions">
         <RouterLink class="ghost-button" to="/admin/users">用户管理</RouterLink>
+        <RouterLink class="ghost-button" to="/teacher/dashboard">教师端</RouterLink>
         <RouterLink class="ghost-button" to="/learn">学生端</RouterLink>
         <button class="ghost-button" type="button" @click="logout">退出</button>
       </div>

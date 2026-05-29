@@ -2,9 +2,12 @@
 from collections import Counter
 from fastapi import APIRouter, HTTPException
 from typing import Dict, Any
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
 
-from app.schemas.request import ChatRequest
-from app.schemas.response import ChatResponse, SessionHistoryResponse, SessionListResponse
+from app.config import DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, DEEPSEEK_MODEL, LLM_MAX_TOKENS, LLM_TEMPERATURE
+from app.schemas.request import ChatRequest, ExerciseGenerationRequest
+from app.schemas.response import ChatResponse, ExerciseGenerationResponse, SessionHistoryResponse, SessionListResponse
 from app.utils.response_formatter import normalize_chat_output
 
 router = APIRouter()
@@ -209,6 +212,39 @@ async def chat(request: ChatRequest) -> Dict[str, Any]:
         raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/agent/exercise-generation", response_model=ExerciseGenerationResponse)
+async def exercise_generation(request: ExerciseGenerationRequest) -> Dict[str, Any]:
+    """Generate teacher exercises without creating a learning session or memory."""
+    try:
+        llm = ChatOpenAI(
+            api_key=DEEPSEEK_API_KEY,
+            base_url=DEEPSEEK_BASE_URL,
+            model=DEEPSEEK_MODEL,
+            temperature=LLM_TEMPERATURE,
+            max_tokens=LLM_MAX_TOKENS,
+        )
+        messages = [
+            SystemMessage(content="你是 Python 初学者课程的教师出题助手。只返回可解析 JSON。"),
+            HumanMessage(content=request.prompt),
+        ]
+        try:
+            response = await llm.bind(response_format={"type": "json_object"}).ainvoke(messages)
+        except Exception:
+            response = await llm.ainvoke(messages)
+        answer = getattr(response, "content", response)
+        if isinstance(answer, list):
+            answer = "".join(
+                item if isinstance(item, str) else str(item.get("text", ""))
+                for item in answer
+            )
+        return {
+            "status": "success",
+            "answer": str(answer).strip(),
+        }
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=str(e))
 
 
 @router.get("/users/{user_id}/profile")

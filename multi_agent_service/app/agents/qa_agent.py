@@ -75,11 +75,14 @@ class QAAgent:
                 model_cls=QAOutput,
             )
         except Exception:
-            answer_text = await invoke_chat_text(
-                llm=self.llm,
-                system_prompt=QA_SYSTEM_PROMPT,
-                user_prompt=user_prompt,
-            )
+            try:
+                answer_text = await invoke_chat_text(
+                    llm=self.llm,
+                    system_prompt=QA_SYSTEM_PROMPT,
+                    user_prompt=user_prompt,
+                )
+            except Exception:
+                answer_text = self._fallback_answer(message)
             result = QAOutput(
                 answer=answer_text,
                 explanation=answer_text,
@@ -97,3 +100,26 @@ class QAAgent:
                 "key_points": result.key_points,
             }
         }
+
+    def _fallback_answer(self, message: str) -> str:
+        """LLM 不可用时给出不报错的基础回答。"""
+        message_lower = message.lower()
+        if "for" in message_lower or "循环" in message:
+            return (
+                "当前 AI 模型鉴权失败，我先用本地规则回答：Python 的 for 循环常用来遍历一组数据。"
+                "例如：\n\n"
+                "```python\n"
+                "for i in range(3):\n"
+                "    print(i)\n"
+                "```\n\n"
+                "这段代码会依次输出 0、1、2。等 API Key 修好后，我可以继续给你更完整的个性化解释。"
+            )
+        if "if" in message_lower or "判断" in message:
+            return (
+                "当前 AI 模型鉴权失败，我先用本地规则回答：Python 用 if/elif/else 做条件判断。"
+                "先写条件，条件成立时执行缩进块里的代码。"
+            )
+        return (
+            "当前 AI 模型鉴权失败，服务已切换到本地兜底回答。"
+            "请检查 multi_agent_service 的 DEEPSEEK_API_KEY、DEEPSEEK_BASE_URL 和 DEEPSEEK_MODEL 配置。"
+        )

@@ -88,6 +88,23 @@ public class HttpAgentClient implements AgentClient {
     }
 
     @Override
+    public String generateExercises(Long userId, String prompt) {
+        try {
+            AgentExerciseGenerationResponse response = restClient.post()
+                    .uri(properties.getEndpoints().getExerciseGeneration())
+                    .body(new AgentExerciseGenerationEnvelope(String.valueOf(userId), prompt))
+                    .retrieve()
+                    .body(AgentExerciseGenerationResponse.class);
+            if (response == null || response.answer() == null || response.answer().isBlank()) {
+                throw new AgentClientException("Agent returned an empty exercise generation response");
+            }
+            return response.answer();
+        } catch (RestClientException ex) {
+            throw new AgentClientException("Agent exercise generation request failed", ex);
+        }
+    }
+
+    @Override
     public List<ChatSessionDto> getSessions(Long userId) {
         try {
             AgentSessionListResponse response = restClient.get()
@@ -276,6 +293,18 @@ public class HttpAgentClient implements AgentClient {
             @JsonProperty("session_id") String sessionId,
             @JsonProperty("raw_id") String rawId,
             @JsonProperty("memory_id") String memoryId
+    ) {
+    }
+
+    private record AgentExerciseGenerationEnvelope(
+            @JsonProperty("user_id") String userId,
+            String prompt
+    ) {
+    }
+
+    private record AgentExerciseGenerationResponse(
+            String status,
+            String answer
     ) {
     }
 

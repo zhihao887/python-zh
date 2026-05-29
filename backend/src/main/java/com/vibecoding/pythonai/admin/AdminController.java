@@ -4,6 +4,7 @@ import com.vibecoding.pythonai.security.AuthenticatedUser;
 import com.vibecoding.pythonai.user.AccountStatus;
 import com.vibecoding.pythonai.user.UserDto;
 import com.vibecoding.pythonai.user.UserRepository;
+import com.vibecoding.pythonai.user.UserRole;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -49,6 +50,27 @@ public class AdminController {
         return users.findById(userId)
                 .map(user -> {
                     user.setStatus(request.status());
+                    return UserDto.from(users.save(user));
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+    }
+
+    @PatchMapping("/{userId}/role")
+    UserDto updateRole(
+            @AuthenticationPrincipal AuthenticatedUser currentUser,
+            @PathVariable Long userId,
+            @Valid @RequestBody AdminUserRoleRequest request
+    ) {
+        if (currentUser.id().equals(userId)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Admin cannot change the current account role");
+        }
+        if (request.role() == UserRole.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Admin role cannot be assigned here");
+        }
+
+        return users.findById(userId)
+                .map(user -> {
+                    user.setRole(request.role());
                     return UserDto.from(users.save(user));
                 })
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));

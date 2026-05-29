@@ -87,11 +87,14 @@ class DebugAgent:
                 model_cls=DebugOutput,
             )
         except Exception:
-            answer_text = await invoke_chat_text(
-                llm=self.llm,
-                system_prompt=DEBUG_SYSTEM_PROMPT,
-                user_prompt=user_prompt,
-            )
+            try:
+                answer_text = await invoke_chat_text(
+                    llm=self.llm,
+                    system_prompt=DEBUG_SYSTEM_PROMPT,
+                    user_prompt=user_prompt,
+                )
+            except Exception:
+                answer_text = self._fallback_debug_answer(code, error_message)
             detected_error = self._extract_error_type(error_message or answer_text)
             result = DebugOutput(
                 answer=answer_text,
@@ -125,3 +128,14 @@ class DebugAgent:
             if err in text:
                 return err
         return "UnknownError"
+
+    def _fallback_debug_answer(self, code: Optional[str], error_message: Optional[str]) -> str:
+        """LLM 不可用时返回基础调试建议，避免接口 500。"""
+        error_type = self._extract_error_type(error_message or "")
+        if error_type == "SyntaxError":
+            return "当前 AI 模型鉴权失败，我先给本地建议：优先检查冒号、括号、引号是否成对，以及每一行语法是否完整。"
+        if error_type == "NameError":
+            return "当前 AI 模型鉴权失败，我先给本地建议：检查变量是否先定义再使用，变量名大小写和拼写要完全一致。"
+        if error_type == "IndentationError":
+            return "当前 AI 模型鉴权失败，我先给本地建议：检查 if、for、def 后面的代码块缩进是否统一。"
+        return "当前 AI 模型鉴权失败，我先给本地建议：先看第一条报错，定位行号，再从变量名、缩进、括号和输出目标逐项排查。"

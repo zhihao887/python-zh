@@ -2,6 +2,7 @@ export const resourceCategories = [
   '全部',
   'Python 基础图解',
   '常见报错图解',
+  '课堂演示视频',
   '入门语法视频',
   '代码纠错视频'
 ]
@@ -521,6 +522,30 @@ export const resources = [
     type: 'image',
     description: '',
     mediaUrl: 'picture/常见报错图解2.png'
+  },
+  {
+    id: 'classroom-demo-video-1',
+    title: '课堂演示视频 1',
+    category: '课堂演示视频',
+    type: 'video',
+    description: '',
+    mediaUrl: 'video/0fed4c5175de051f534ad717e77360ae.mp4'
+  },
+  {
+    id: 'classroom-demo-video-2',
+    title: '课堂演示视频 2',
+    category: '课堂演示视频',
+    type: 'video',
+    description: '',
+    mediaUrl: 'video/57eca5d33db99d985c624dddc442c732.mp4'
+  },
+  {
+    id: 'classroom-demo-video-3',
+    title: '课堂演示视频 3',
+    category: '课堂演示视频',
+    type: 'video',
+    description: '',
+    mediaUrl: 'video/b1fdf10d35644c305c5cce5eb306a370.mp4'
   }
 ]
 

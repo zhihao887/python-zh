@@ -102,6 +102,9 @@ function resolveRedirect() {
   if (typeof redirect === 'string' && redirect.startsWith('/')) {
     return redirect
   }
-    return auth.isAdmin ? '/admin/learning' : '/learn'
+    if (auth.isAdmin) {
+      return '/admin/learning'
+    }
+    return auth.isTeacher ? '/teacher/dashboard' : '/student/dashboard'
 }
 </script>

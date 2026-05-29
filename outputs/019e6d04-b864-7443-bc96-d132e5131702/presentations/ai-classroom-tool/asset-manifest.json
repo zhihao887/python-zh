@@ -1,0 +1,306 @@
+[
+  {
+    "slide": 1,
+    "file": "slide-01-bg.png",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  {
+    "slide": 2,
+    "file": "slide-02-bg.png",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  {
+    "slide": 3,
+    "file": "slide-03-bg.png",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  {
+    "slide": 4,
+    "file": "slide-04-bg.png",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  {
+    "slide": 5,
+    "file": "slide-05-bg.png",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  {
+    "slide": 6,
+    "file": "slide-06-bg.png",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  {
+    "slide": 7,
+    "file": "slide-07-bg.png",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  {
+    "slide": 8,
+    "file": "slide-08-bg.png",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 720
+  },
+  {
+    "slide": 1,
+    "file": "slide-01-title.png",
+    "x": 74,
+    "y": 76,
+    "w": 570,
+    "h": 300
+  },
+  {
+    "slide": 1,
+    "file": "slide-01-hero.png",
+    "x": 690,
+    "y": 128,
+    "w": 520,
+    "h": 430
+  },
+  {
+    "slide": 1,
+    "file": "slide-01-loop.png",
+    "x": 126,
+    "y": 586,
+    "w": 1030,
+    "h": 88
+  },
+  {
+    "slide": 2,
+    "file": "slide-02-title.png",
+    "x": 0,
+    "y": 0,
+    "w": 850,
+    "h": 190
+  },
+  {
+    "slide": 2,
+    "file": "slide-02-before-after.png",
+    "x": 80,
+    "y": 210,
+    "w": 1120,
+    "h": 260
+  },
+  {
+    "slide": 2,
+    "file": "slide-02-loop.png",
+    "x": 158,
+    "y": 486,
+    "w": 960,
+    "h": 190
+  },
+  {
+    "slide": 3,
+    "file": "slide-03-title.png",
+    "x": 0,
+    "y": 0,
+    "w": 780,
+    "h": 150
+  },
+  {
+    "slide": 3,
+    "file": "slide-03-console.png",
+    "x": 100,
+    "y": 176,
+    "w": 1080,
+    "h": 444
+  },
+  {
+    "slide": 3,
+    "file": "slide-03-note.png",
+    "x": 240,
+    "y": 646,
+    "w": 800,
+    "h": 62
+  },
+  {
+    "slide": 4,
+    "file": "slide-04-title.png",
+    "x": 0,
+    "y": 0,
+    "w": 880,
+    "h": 150
+  },
+  {
+    "slide": 4,
+    "file": "slide-04-kpis.png",
+    "x": 86,
+    "y": 166,
+    "w": 1110,
+    "h": 118
+  },
+  {
+    "slide": 4,
+    "file": "slide-04-table.png",
+    "x": 84,
+    "y": 312,
+    "w": 720,
+    "h": 348
+  },
+  {
+    "slide": 4,
+    "file": "slide-04-insight.png",
+    "x": 844,
+    "y": 312,
+    "w": 360,
+    "h": 348
+  },
+  {
+    "slide": 5,
+    "file": "slide-05-title.png",
+    "x": 0,
+    "y": 0,
+    "w": 920,
+    "h": 150
+  },
+  {
+    "slide": 5,
+    "file": "slide-05-errors.png",
+    "x": 78,
+    "y": 174,
+    "w": 520,
+    "h": 430
+  },
+  {
+    "slide": 5,
+    "file": "slide-05-suggestions.png",
+    "x": 642,
+    "y": 174,
+    "w": 560,
+    "h": 430
+  },
+  {
+    "slide": 5,
+    "file": "slide-05-footer.png",
+    "x": 204,
+    "y": 632,
+    "w": 870,
+    "h": 66
+  },
+  {
+    "slide": 6,
+    "file": "slide-06-title.png",
+    "x": 0,
+    "y": 0,
+    "w": 900,
+    "h": 150
+  },
+  {
+    "slide": 6,
+    "file": "slide-06-form.png",
+    "x": 88,
+    "y": 172,
+    "w": 430,
+    "h": 440
+  },
+  {
+    "slide": 6,
+    "file": "slide-06-types.png",
+    "x": 594,
+    "y": 174,
+    "w": 610,
+    "h": 206
+  },
+  {
+    "slide": 6,
+    "file": "slide-06-preview.png",
+    "x": 594,
+    "y": 404,
+    "w": 610,
+    "h": 220
+  },
+  {
+    "slide": 7,
+    "file": "slide-07-title.png",
+    "x": 0,
+    "y": 0,
+    "w": 880,
+    "h": 150
+  },
+  {
+    "slide": 7,
+    "file": "slide-07-list.png",
+    "x": 72,
+    "y": 176,
+    "w": 310,
+    "h": 420
+  },
+  {
+    "slide": 7,
+    "file": "slide-07-editor.png",
+    "x": 410,
+    "y": 176,
+    "w": 480,
+    "h": 420
+  },
+  {
+    "slide": 7,
+    "file": "slide-07-code.png",
+    "x": 926,
+    "y": 176,
+    "w": 300,
+    "h": 420
+  },
+  {
+    "slide": 7,
+    "file": "slide-07-footer.png",
+    "x": 200,
+    "y": 632,
+    "w": 880,
+    "h": 70
+  },
+  {
+    "slide": 8,
+    "file": "slide-08-title.png",
+    "x": 0,
+    "y": 0,
+    "w": 900,
+    "h": 150
+  },
+  {
+    "slide": 8,
+    "file": "slide-08-chain.png",
+    "x": 80,
+    "y": 170,
+    "w": 1120,
+    "h": 250
+  },
+  {
+    "slide": 8,
+    "file": "slide-08-outcomes.png",
+    "x": 104,
+    "y": 438,
+    "w": 1080,
+    "h": 170
+  },
+  {
+    "slide": 8,
+    "file": "slide-08-close.png",
+    "x": 260,
+    "y": 640,
+    "w": 760,
+    "h": 60
+  }
+]

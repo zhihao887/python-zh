@@ -7,6 +7,7 @@
       </div>
       <div class="topbar-actions">
         <RouterLink class="ghost-button" to="/admin/learning">学习看板</RouterLink>
+        <RouterLink class="ghost-button" to="/teacher/dashboard">教师端</RouterLink>
         <RouterLink class="ghost-button" to="/learn">学生端</RouterLink>
         <button class="ghost-button" type="button" @click="logout">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -40,7 +41,18 @@
           <tr v-for="user in users" :key="user.id">
             <td>{{ user.username }}</td>
             <td>{{ user.email }}</td>
-            <td>{{ roleLabel(user.role) }}</td>
+            <td>
+              <select
+                class="role-select"
+                :value="user.role"
+                :disabled="loading || user.id === auth.user?.id || user.role === 'ADMIN'"
+                @change="updateRole(user, $event.target.value)"
+              >
+                <option value="STUDENT">学生</option>
+                <option value="TEACHER">教师</option>
+                <option v-if="user.role === 'ADMIN'" value="ADMIN">管理员</option>
+              </select>
+            </td>
             <td>
               <span class="status-pill" :class="user.status === 'ACTIVE' ? 'ok' : 'off'">
                 {{ user.status === 'ACTIVE' ? '启用' : '禁用' }}
@@ -107,8 +119,29 @@ async function toggleStatus(user) {
   }
 }
 
+async function updateRole(user, role) {
+  if (role === user.role) {
+    return
+  }
+  loading.value = true
+  error.value = ''
+  try {
+    const updated = await adminApi.updateUserRole(user.id, role)
+    users.value = users.value.map((item) => (item.id === updated.id ? updated : item))
+  } catch (err) {
+    error.value = err.message || '角色更新失败'
+  } finally {
+    loading.value = false
+  }
+}
+
 function roleLabel(role) {
-  return role === 'ADMIN' ? '管理员' : '学生'
+  const labels = {
+    ADMIN: '管理员',
+    TEACHER: '教师',
+    STUDENT: '学生'
+  }
+  return labels[role] || role
 }
 
 function formatDate(value) {

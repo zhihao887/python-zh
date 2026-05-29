@@ -11,6 +11,8 @@ import java.util.List;
 public interface AgentClient {
     ChatResponse chat(Long userId, ChatRequest request);
 
+    String generateExercises(Long userId, String prompt);
+
     List<ChatSessionDto> getSessions(Long userId);
 
     ChatSessionDetailDto getSession(Long userId, String sessionId);

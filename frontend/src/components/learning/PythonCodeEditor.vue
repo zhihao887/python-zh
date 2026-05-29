@@ -33,26 +33,51 @@ onMounted(() => {
       EditorView.editable.of(!props.disabled),
       EditorView.theme({
         '&': {
+          backgroundColor: '#0f2233',
+          color: '#e8f6f7',
           minHeight: '100%',
           height: '100%',
-          fontSize: '14px'
+          fontSize: '15px',
+          letterSpacing: '0'
         },
         '.cm-scroller': {
-          fontFamily: '"JetBrains Mono", "Cascadia Code", Consolas, monospace'
+          fontFamily: '"Cascadia Code", "JetBrains Mono", Consolas, monospace',
+          lineHeight: '1.72'
         },
         '.cm-content': {
-          padding: '14px 0'
+          caretColor: '#f5b73f',
+          minHeight: '100%',
+          padding: '16px 0'
+        },
+        '.cm-line': {
+          padding: '0 18px 0 12px'
+        },
+        '.cm-cursor, .cm-dropCursor': {
+          borderLeftColor: '#f5b73f',
+          borderLeftWidth: '3px'
+        },
+        '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': {
+          backgroundColor: 'rgba(245, 183, 63, 0.28)'
         },
         '.cm-gutters': {
-          backgroundColor: '#102235',
-          color: '#83a2b9',
-          borderRight: '1px solid rgba(255,255,255,0.08)'
+          backgroundColor: '#10293c',
+          color: '#8eb3c7',
+          borderRight: '1px solid rgba(255,255,255,0.1)'
+        },
+        '.cm-lineNumbers .cm-gutterElement': {
+          minWidth: '34px',
+          padding: '0 10px 0 8px'
         },
         '.cm-activeLineGutter, .cm-activeLine': {
-          backgroundColor: 'rgba(22, 163, 163, 0.12)'
+          backgroundColor: 'rgba(22, 163, 163, 0.18)'
+        },
+        '.cm-matchingBracket, .cm-nonmatchingBracket': {
+          backgroundColor: 'rgba(245, 183, 63, 0.2)',
+          outline: '1px solid rgba(245, 183, 63, 0.45)'
         },
         '&.cm-focused': {
-          outline: 'none'
+          outline: '2px solid rgba(245, 183, 63, 0.72)',
+          outlineOffset: '-2px'
         }
       }),
       EditorView.updateListener.of((update) => {

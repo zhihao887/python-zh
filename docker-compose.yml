@@ -72,6 +72,7 @@ services:
       DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:?DEFAULT_ADMIN_PASSWORD is required}
       AGENT_BASE_URL: http://agent:8000
       AGENT_CHAT_PATH: /agent/chat
+      AGENT_EXERCISE_GENERATION_PATH: /agent/exercise-generation
       AGENT_SESSIONS_PATH: /users/{userId}/sessions
       AGENT_SESSION_DETAIL_PATH: /users/{userId}/sessions/{sessionId}
       JAVA_TOOL_OPTIONS: -Xms128m -Xmx512m -XX:+ExitOnOutOfMemoryError

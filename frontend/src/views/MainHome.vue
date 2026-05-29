@@ -11,7 +11,7 @@
         <RouterLink class="ghost-button" to="/resources">📚 资源展示</RouterLink>
         <RouterLink class="ghost-button" to="/learn">🎯 闯关学习</RouterLink>
         <RouterLink class="ghost-button" to="/chat">💬 自由问答</RouterLink>
-        <RouterLink v-if="auth.isAuthenticated" class="primary-button" to="/chat">
+        <RouterLink v-if="auth.isAuthenticated" class="primary-button" :to="entryPath">
           🚀 进入学习
         </RouterLink>
         <RouterLink v-else class="primary-button" to="/login">
@@ -104,4 +104,13 @@ import { videoState } from '../stores/videoStore'
 const auth = useAuthStore()
 
 const imageAssetsByCategory = (category) => resources.filter(r => r.type === 'image' && r.category === category)
+const entryPath = computed(() => {
+  if (auth.isAdmin) {
+    return '/admin/learning'
+  }
+  if (auth.isTeacher) {
+    return '/teacher/dashboard'
+  }
+  return '/student/dashboard'
+})
 </script>
